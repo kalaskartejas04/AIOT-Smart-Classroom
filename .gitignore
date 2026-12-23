@@ -1,0 +1,43 @@
+# Environment & Secrets
+.env
+.env.local
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.class
+backend/venv/
+venv/
+ENV/
+.pytest_cache/
+
+# Databases
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Node & Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# System & OS
+.DS_Store
+Thumbs.db
+*.log
+
+# Project backups and tools
+AIOT_SMART_CLASSROOM_COMPLETE_BACKUP.json
+cloudflared.exe
+tools/*.exe
+
+# Private seed data and personal records
+backend/seed_data.py
+database/seed.sql
+
+# Generated tunnel state
+current_tunnel_url.txt
