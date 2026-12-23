@@ -290,7 +290,7 @@ export const SettingsPage: React.FC = () => {
               <span className="font-bold block text-blue-200">Twilio Free Trial / Single Number Demo Note:</span>
               <p className="text-[11px] text-slate-300 mt-0.5">
                 If using a Twilio Trial account, ensure your personal mobile number (e.g.{' '}
-                <strong className="text-white font-mono">+91 9137435704</strong> for Roll 59: Pratik Tanaji Kadam) is added under{' '}
+                <strong className="text-white font-mono">+91 12065550100</strong> for Roll 59: Pratik Tanaji Kadam) is added under{' '}
                 <strong className="text-white">Twilio Console &rarr; Phone Numbers &rarr; Manage &rarr; Verified Caller IDs</strong>.
                 Twilio verifies it with an instant SMS/Call code and allows dialing immediately!
               </p>

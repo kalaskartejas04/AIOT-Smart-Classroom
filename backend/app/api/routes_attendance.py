@@ -255,7 +255,7 @@ async def confirm_and_contact(req: ConfirmAndContactRequest, db: Session = Depen
 async def send_absence_sms(req: SendAbsenceSMSRequest, db: Session = Depends(get_db)):
     """
     Sends an official absence notification SMS to a parent via Twilio SMS API.
-    Defaults to Roll 59: Pratik Kadam (+919137421436).
+    Defaults to Roll 59: Pratik Kadam (+12065550100).
     """
     res = AttendanceService.send_absence_sms(
         db=db,

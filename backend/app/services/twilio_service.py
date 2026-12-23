@@ -781,7 +781,7 @@ class TwilioService:
     @classmethod
     def send_absence_sms(
         cls,
-        to_phone: str = "+919137421436",
+        to_phone: str = "+12065550100",
         student_name: str = "Pratik Kadam",
         roll_number: int = 59,
         sign_off: str = "Prof. Madhuri Desai Madam",

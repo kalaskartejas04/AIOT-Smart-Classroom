@@ -239,7 +239,7 @@ class AnalyticsSummaryResponse(BaseModel):
 
 # ----------------- SMS Notification Schemas -----------------
 class SendSMSRequest(BaseModel):
-    to_phone: str = "+919137421436"
+    to_phone: str = "+12065550100"
     message_body: str
     from_number: Optional[str] = None
 

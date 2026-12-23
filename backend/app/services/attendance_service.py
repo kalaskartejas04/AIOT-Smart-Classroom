@@ -215,7 +215,7 @@ class AttendanceService:
     ) -> Dict[str, Any]:
         """
         Sends an official absence notification SMS to a parent via Twilio.
-        Defaults to Roll 59: Pratik Kadam (+919137421436).
+        Defaults to Roll 59: Pratik Kadam (+12065550100).
         """
         student = db.query(Student).filter(Student.roll_number == roll_number).first()
 
@@ -235,7 +235,7 @@ class AttendanceService:
             if student and student.parent_phone:
                 resolved_phone = student.parent_phone
             else:
-                resolved_phone = "+919137421436" if roll_number == 59 else "+919137421436"
+                resolved_phone = "+12065550100" if roll_number == 59 else "+12065550100"
 
         res = TwilioService.send_absence_sms(
             to_phone=resolved_phone,

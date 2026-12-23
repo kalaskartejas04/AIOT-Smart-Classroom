@@ -24,14 +24,14 @@ def db_session():
                 class_name="TE AIML",
                 division="A",
                 parent_name="Tanaji Kadam",
-                parent_phone="+919137421436",
+                parent_phone="+12065550100",
                 preferred_language="Marathi"
             )
             db.add(s59)
             db.commit()
             db.refresh(s59)
         else:
-            s59.parent_phone = "+919137421436"
+            s59.parent_phone = "+12065550100"
             db.commit()
         yield db
     finally:
@@ -40,7 +40,7 @@ def db_session():
 def test_sms_message_template_formatting():
     with patch.object(settings, "TWILIO_MODE", "mock"):
         res = TwilioService.send_absence_sms(
-            to_phone="+919137421436",
+            to_phone="+12065550100",
             student_name="Pratik Kadam",
             roll_number=59,
             sign_off="Prof. Madhuri Desai Madam"
@@ -48,13 +48,13 @@ def test_sms_message_template_formatting():
         assert res["success"] is True
         expected_msg = ("Dear Parent/Guardian, your child Pratik Kadam (Roll No. 59) has been marked absent from college today. Kindly confirm the reason for absence. Regards, Prof. Madhuri Desai Madam.")
         assert res["body"] == expected_msg
-        assert res["to"] == "+919137421436"
+        assert res["to"] == "+12065550100"
         assert res["message_sid"].startswith("SM_mock_")
 
 def test_twilio_send_sms_mock_mode():
     with patch.object(settings, "TWILIO_MODE", "mock"):
         res = TwilioService.send_sms(
-            to_phone="+919137421436",
+            to_phone="+12065550100",
             message_body="Test message body"
         )
         assert res["success"] is True
@@ -75,7 +75,7 @@ def test_twilio_send_sms_real_mode_requests_payload():
                     }
                     with patch("backend.app.services.twilio_service.requests.post", return_value=mock_resp) as mock_post:
                         res = TwilioService.send_absence_sms(
-                            to_phone="+919137421436",
+                            to_phone="+12065550100",
                             student_name="Pratik Kadam",
                             roll_number=59
                         )
@@ -85,7 +85,7 @@ def test_twilio_send_sms_real_mode_requests_payload():
                         args, kwargs = mock_post.call_args
                         assert "Accounts/ACtest_mock_sid/Messages.json" in args[0]
                         assert kwargs["auth"] == ("ACtest_mock_sid", "test_mock_token")
-                        assert kwargs["data"]["To"] == "+919137421436"
+                        assert kwargs["data"]["To"] == "+12065550100"
                         assert kwargs["data"]["From"] == "+17372212163"
                         assert "Pratik Kadam (Roll No. 59)" in kwargs["data"]["Body"]
 
@@ -94,13 +94,13 @@ def test_api_twilio_send_absence_sms_endpoint(db_session: Session):
         response = client.post("/api/twilio/send-absence-sms", json={
             "roll_number": 59,
             "student_name": "Pratik Kadam",
-            "to_phone": "+919137421436",
+            "to_phone": "+12065550100",
             "sign_off": "Prof. Madhuri Desai Madam"
         })
         assert response.status_code == 200
         data = response.json()
         assert data["success"] is True
-        assert data["to"] == "+919137421436"
+        assert data["to"] == "+12065550100"
         assert "Pratik Kadam (Roll No. 59)" in data["body"]
         assert "Prof. Madhuri Desai Madam" in data["body"]
 
@@ -108,7 +108,7 @@ def test_api_twilio_send_absence_sms_endpoint(db_session: Session):
             AuditLog.action == "SMS_ABSENCE_NOTIFICATION"
         ).order_by(AuditLog.timestamp.desc()).first()
         assert log is not None
-        assert "+919137421436" in log.details
+        assert "+12065550100" in log.details
 
 def test_api_attendance_send_absence_sms_endpoint(db_session: Session):
     with patch.object(settings, "TWILIO_MODE", "mock"):
@@ -118,6 +118,6 @@ def test_api_attendance_send_absence_sms_endpoint(db_session: Session):
         assert response.status_code == 200
         data = response.json()
         assert data["success"] is True
-        assert data["to"] == "+919137421436"
+        assert data["to"] == "+12065550100"
         assert "Pratik Kadam (Roll No. 59)" in data["body"]
         assert "Prof. Madhuri Desai Madam" in data["body"]

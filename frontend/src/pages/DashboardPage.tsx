@@ -68,7 +68,7 @@ export const DashboardPage: React.FC<Props> = ({
       if (res.success) {
         setConfirmMsg(`Twilio SMS Dispatched Successfully to ${res.to}!\nMessage: "${res.body}"\nTwilio SID: ${res.message_sid || 'N/A'}`);
       } else {
-        setConfirmMsg(`Twilio SMS Notice: ${res.message || res.error || 'Check Twilio console'}\nRecipient: ${res.to || '+919137421436'}`);
+        setConfirmMsg(`Twilio SMS Notice: ${res.message || res.error || 'Check Twilio console'}\nRecipient: ${res.to || '+12065550100'}`);
       }
       fetchData();
     } catch (e: any) {
@@ -185,7 +185,7 @@ export const DashboardPage: React.FC<Props> = ({
             onClick={handleTestCallRoll59}
             disabled={confirming}
             className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-bold text-xs tracking-wide shadow-lg shadow-blue-600/30 transition hover:scale-105 active:scale-95"
-            title="Initiate live Twilio outbound call to parent of Roll 59 (+919137421436)"
+            title="Initiate live Twilio outbound call to parent of Roll 59 (+12065550100)"
           >
             <PhoneCall className="w-3.5 h-3.5 fill-white" />
             <span>Test Call Roll 59</span>
@@ -196,7 +196,7 @@ export const DashboardPage: React.FC<Props> = ({
             onClick={handleTestSMSRoll59}
             disabled={sendingSMS}
             className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 disabled:opacity-50 text-white font-bold text-xs tracking-wide shadow-lg shadow-indigo-600/30 transition hover:scale-105 active:scale-95"
-            title="Send Twilio absence notification SMS to Pratik Kadam's parent (+919137421436)"
+            title="Send Twilio absence notification SMS to Pratik Kadam's parent (+12065550100)"
           >
             <MessageSquare className="w-3.5 h-3.5 fill-white" />
             <span>{sendingSMS ? 'Sending SMS...' : 'SMS Roll 59'}</span>

@@ -25,7 +25,7 @@ def db_session():
                 class_name="TE AIML",
                 division="A",
                 parent_name="Tanaji Kadam",
-                parent_phone="+919137421436",
+                parent_phone="+12065550100",
                 preferred_language="Marathi"
             )
             db.add(s59)
@@ -33,7 +33,7 @@ def db_session():
             db.refresh(s59)
         else:
             s59.student_name = "KADAM PRATIK TANAJI"
-            s59.parent_phone = "+919137421436"
+            s59.parent_phone = "+12065550100"
             db.commit()
 
         # Ensure student 60 exists
@@ -46,7 +46,7 @@ def db_session():
                 class_name="TE AIML",
                 division="A",
                 parent_name="Mohan Kadam",
-                parent_phone="+919137421436",
+                parent_phone="+12065550100",
                 preferred_language="Marathi"
             )
             db.add(s60)

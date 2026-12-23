@@ -56,7 +56,7 @@ export const AttendancePage: React.FC<Props> = ({
       if (res.success) {
         setActionMsg(`Twilio SMS Dispatched Successfully!\nRecipient: ${res.to}\nMessage: "${res.body}"\nTwilio SID: ${res.message_sid || 'N/A'}`);
       } else {
-        setActionMsg(`Twilio SMS Notice: ${res.message || res.error || 'Check Twilio console'}\nRecipient: ${res.to || '+919137421436'}`);
+        setActionMsg(`Twilio SMS Notice: ${res.message || res.error || 'Check Twilio console'}\nRecipient: ${res.to || '+12065550100'}`);
       }
     } catch (err: any) {
       const errDetail = err.response?.data?.detail || err.message || 'Error';
@@ -204,7 +204,7 @@ export const AttendancePage: React.FC<Props> = ({
               onClick={() => handleSendAbsenceSMS(59)}
               disabled={sendingSMS}
               className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 disabled:opacity-50 text-white font-bold text-xs shadow-lg shadow-indigo-600/20 transition hover:scale-105 active:scale-95"
-              title="Send Twilio SMS absence alert to parent of Roll 59 (+919137421436)"
+              title="Send Twilio SMS absence alert to parent of Roll 59 (+12065550100)"
             >
               <MessageSquare className="w-4 h-4" />
               <span>{sendingSMS ? 'SENDING SMS...' : 'SEND ABSENCE SMS (ROLL 59)'}</span>
